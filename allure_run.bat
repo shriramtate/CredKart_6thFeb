@@ -1,0 +1,1 @@
+pytest -v -s --html=Html_reports\my_Report_01Feb_run_jan_2026.html --browser headless --alluredir=AllureReports
