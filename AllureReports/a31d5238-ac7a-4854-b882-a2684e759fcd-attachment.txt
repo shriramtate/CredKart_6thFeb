@@ -1,8 +1,0 @@
-INFO     root:test_Credkart_User_Profile_001.py:174 Testcase test_Credkart_registration_003 is started
-INFO     root:test_Credkart_User_Profile_001.py:176 Opening browser and getting https://automation.credence.in/register
-INFO     root:test_Credkart_User_Profile_001.py:179 Generated fake data for username--> jbarnes and email --> scottcopeland@example.com
-INFO     root:test_Credkart_User_Profile_001.py:183 Entering the Username--> jbarnes
-INFO     root:test_Credkart_User_Profile_001.py:174 Testcase test_Credkart_registration_003 is started
-INFO     root:test_Credkart_User_Profile_001.py:176 Opening browser and getting https://automation.credence.in/register
-INFO     root:test_Credkart_User_Profile_001.py:179 Generated fake data for username--> ojackson and email --> nzavala@example.org
-INFO     root:test_Credkart_User_Profile_001.py:183 Entering the Username--> ojackson
