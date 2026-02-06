@@ -1,12 +1,11 @@
 import allure
 import pytest
+from selenium.webdriver.support.wait import WebDriverWait
 
 from pageObjects.Login_Page import Login_Page_Class
-
 from utilities.Logger import log_generator_class
 from utilities.ReadProperties import ReadConfigClass
 from utilities.XLUtils import Excel_methods
-
 
 @pytest.mark.usefixtures("browser_setup") # New
 class Test_User_Profile :
@@ -18,6 +17,10 @@ class Test_User_Profile :
     log = log_generator_class.log_gen_method()
     excel_path = ".\\Test_Data\\Credkart_Test_Data.xlsx"
     sheet_name = "login_data"
+
+    def __init__(self, driver):
+        self.driver= driver
+        self.wait = WebDriverWait(self.driver, 5, 0.50)
 
     @allure.title("test_Credkart_login_excel_ddt_004")
     @allure.severity(allure.severity_level.CRITICAL)
@@ -56,8 +59,7 @@ class Test_User_Profile :
                 self.log.info(f"User login successful and taking screenshot")
                 self.driver.save_screenshot(f".\\Screenshots\\User Login Successful_{self.email}.png")
                 allure.attach.file(f".\\Screenshots\\User Login Successful_{self.email}.png",
-                                   attachment_type=allure.attachment_type.PNG
-                                   )
+                                   attachment_type=allure.attachment_type.PNG)
                 self.log.info(f"Clicking on menu button")
                 self.lp.Click_Menu_button()
                 self.log.info(f"Clicking on logout button")
@@ -68,8 +70,7 @@ class Test_User_Profile :
                 self.log.info(f"User login fail and taking screenshot")
                 self.driver.save_screenshot(f".\\Screenshots\\User Login Fail_{self.email}.png")
                 allure.attach.file(f".\\Screenshots\\User Login Fail_{self.email}.png",
-                                   attachment_type=allure.attachment_type.PNG
-                                   )
+                                   attachment_type = allure.attachment_type.PNG)
                 actual_result = "login_fail"
                 Excel_methods.write_data_from_excel(self.excel_path, self.sheet_name, i, 5, actual_result)
 

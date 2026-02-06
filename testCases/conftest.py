@@ -23,9 +23,10 @@ def browser_setup(request): # function
             "credentials_enable_service": False,
             # This turns OFF Chrome's "credentials service"
             # Chrome will not offer to save usernames/passwords.
-            "profile.password_manager_enabled": False
+            "profile.password_manager_enabled": False,
             # This turns OFF Chrome's built-in Password Manager feature.
             # Password Manager related popups (Save password / breach warning) will not come.
+            "profile.password_manager_leak_detection": False
         }
                                                )
         driver = webdriver.Chrome(options=chrome_options)

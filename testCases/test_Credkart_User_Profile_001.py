@@ -5,10 +5,6 @@ First you have to do manual testing,(to test the application and get understandi
 when the manual testing is near to completed and build is also very much stable
 then we can start the plan for automation testing.
 
-
-
-
-
 automation testing plan :
 define : Who is the tester, define : Time-line
 (smoke, sanity, regression, other imp testcases)

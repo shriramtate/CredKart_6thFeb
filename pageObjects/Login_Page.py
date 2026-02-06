@@ -19,15 +19,21 @@ class Login_Page_Class:
         self.driver.find_element(By.ID, self.text_email_id).send_keys(email)
 
     def Enter_Password(self, password):
+        self.wait.until(expected_conditions.visibility_of_element_located((By.ID, self.text_password_id)))
         self.driver.find_element(By.ID, self.text_password_id).send_keys(password)
 
     def Click_Login_Register_Button(self):
+        self.wait.until(expected_conditions.visibility_of_element_located((By.XPATH, self.click_login_register_button_Xpath)))
         self.driver.find_element(By.XPATH, self.click_login_register_button_Xpath).click()
 
     def Click_Menu_button(self):
+        self.wait.until(
+            expected_conditions.visibility_of_element_located((By.XPATH, self.click_menu_button_Xpath)))
         self.driver.find_element(By.XPATH, self.click_menu_button_Xpath).click()
 
     def Click_Logout_button(self):
+        self.wait.until(
+            expected_conditions.visibility_of_element_located((By.XPATH, self.click_logout_button_Xpath)))
         self.driver.find_element(By.XPATH, self.click_logout_button_Xpath).click()
 
     def verify_menu_button_visibility(self):
